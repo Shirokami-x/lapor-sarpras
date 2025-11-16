@@ -1,0 +1,66 @@
+# Laravel & PHP
+*.log
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.phpunit.cache
+/auth.json
+/vendor
+Homestead.json
+Homestead.yaml
+
+# Node & Build
+/node_modules
+/public/build
+/public/hot
+/public/storage
+
+# Storage & Cache
+/storage/*.key
+/storage/pail
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/logs/*
+!/storage/logs/.gitignore
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+
+# IDE & Editors
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Custom Scripts & Debug Files (untuk development)
+/check_*.php
+/verify_*.php
+/test_*.php
+/create_*.php
+/reset_*.php
+/*.md
+!README.md
+!CHANGELOG.md
+!CONTRIBUTING.md
+!LICENSE.md
+
+# Database Files
+/database/database.sqlite
+/database/*.db
+*.sql
+!/database/sql/.gitignore
+
+# Uploads & Reports
+/storage/app/public/reports/*
+!/storage/app/public/reports/.gitignore
+/public/storage/reports/*

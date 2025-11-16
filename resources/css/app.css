@@ -1,0 +1,177 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Landing Page Styles */
+:root {
+    --primary: #2563eb;
+    --secondary: #64748b;
+    --accent: #f59e0b;
+    --light: #f8fafc;
+    --dark: #1e293b;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;color:var(--dark);line-height:1.6;background-color:#f9fafb}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px;}
+
+/* Header - Sticky navbar tidak scroll */
+header{background-color:white;box-shadow:0 2px 10px rgba(0,0,0,.1);position:fixed;top:0;left:0;right:0;z-index:1000;width:100%}
+.header-content{display:flex;justify-content:space-between;align-items:center;padding:15px 0}
+.logo{display:flex;align-items:center}
+.logo-icon{background-color:var(--primary);color:white;width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-right:10px}
+.logo-text{font-size:1.5rem;font-weight:700;color:var(--primary)}
+nav ul{display:flex;list-style:none}
+nav ul li{margin-left:30px}
+nav ul li a{text-decoration:none;color:var(--dark);font-weight:500;transition:color .3s}
+nav ul li a:hover{color:var(--primary)}
+.mobile-menu-btn{display:none;background:none;border:none;font-size:1.5rem;color:var(--dark);cursor:pointer}
+
+/* Hero - tidak fullscreen, ada padding yang cukup + margin top untuk navbar fixed */
+.hero{background:linear-gradient(135deg,#e0f2fe 0%,#f0f9ff 100%);padding:60px 0;min-height:auto;height:auto;margin-top:70px}
+.hero-content{display:flex;gap:30px;align-items:flex-start;max-width:1200px;margin:0 auto}
+.hero-text{flex:1;padding-right:30px}
+.hero-text h1{font-size:2.1rem;margin-bottom:12px;color:var(--dark)}
+.hero-text p{font-size:1.05rem;color:var(--secondary);margin-bottom:18px}
+
+/* Report card (form) */
+.report-card{flex:1;max-width:640px;background:white;border-radius:12px;padding:22px;box-shadow:0 12px 30px rgba(2,6,23,0.08)}
+.report-title{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.report-title h3{font-size:1.25rem;margin:0}
+.report-sub{color:var(--secondary);font-size:.95rem;margin-bottom:12px}
+
+.form-row{display:flex;gap:12px}
+.form-control{width:100%;padding:11px 12px;border:1px solid #e6edf3;border-radius:8px;font-size:0.95rem;outline:none}
+.form-control:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(37,99,235,0.08)}
+textarea.form-control{min-height:120px;resize:vertical}
+
+.small{font-size:.88rem;color:var(--secondary);margin-top:6px}
+.actions{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.upload-label{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;background:#f8fafc;border:1px dashed #e6edf3;cursor:pointer}
+.upload-label input{display:none}
+
+.btn{padding:11px 18px;border-radius:10px;font-weight:600;text-decoration:none;display:inline-block;border:none;cursor:pointer}
+.btn-primary{background:var(--primary);color:white}
+.btn-primary:hover{background:#1d4ed8}
+.btn-outline{background:white;border:1px solid var(--primary);color:var(--primary)}
+.checkbox{display:flex;align-items:center;gap:8px;color:var(--secondary);font-size:.95rem}
+
+.meta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.meta-chip{background:#f1f9ff;color:var(--primary);padding:8px 10px;border-radius:999px;font-weight:600;font-size:.9rem}
+
+/* Responsive */
+@media (max-width:992px){
+    .hero-content{flex-direction:column}
+    .hero-text{padding-right:0;text-align:center}
+    .report-card{max-width:100%}
+    .hero{padding:50px 0}
+}
+@media (max-width:768px){
+    nav ul{display:none}
+    .mobile-menu-btn{display:block}
+    .hero{padding:40px 0}
+    .hero-text h1{font-size:1.8rem}
+    .hero-text p{font-size:1rem}
+    .container{padding:0 16px}
+    .header-content{padding:12px 0}
+    .logo-text{font-size:1.3rem}
+    
+    /* Tables responsive */
+    .table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    table{min-width:600px}
+    
+    /* Cards stack on mobile */
+    .card-grid{grid-template-columns:1fr !important}
+    
+    /* Form adjustments */
+    .form-row{flex-direction:column}
+    .actions{flex-direction:column;align-items:stretch}
+    .btn{width:100%;text-align:center;justify-content:center}
+}
+
+@media (max-width:576px){
+    .hero{padding:30px 0}
+    .report-card{padding:18px}
+    .hero-text h1{font-size:1.6rem}
+    .meta-chip{font-size:0.8rem;padding:6px 8px}
+    .footer-grid{grid-template-columns:1fr}
+}
+
+/* Global Responsive Utilities */
+.d-none-mobile{display:block}
+.d-block-mobile{display:none}
+
+@media (max-width:768px){
+    .d-none-mobile{display:none !important}
+    .d-block-mobile{display:block !important}
+}
+
+/* Ensure all images are responsive */
+img{max-width:100%;height:auto}
+
+/* Responsive padding/margin helpers */
+@media (max-width:768px){
+    .p-mobile-sm{padding:12px !important}
+    .mt-mobile-md{margin-top:20px !important}
+    .mb-mobile-md{margin-bottom:20px !important}
+}
+
+
+/* keep rest of site styles (features etc) */
+.features,.stats,.testimonials,.cta,footer{margin-top:30px}
+/* minimal adjustments to existing sections so they keep layout */
+
+.image-preview {
+    display: none;
+    margin-left: 8px;
+    max-width: 84px;
+    max-height: 84px;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.08);
+    border: 1px solid #e6edf3;
+}
+
+.field-error {
+    color: #b91c1c;
+    font-size: 0.86rem;
+    margin-top: 6px;
+}
+
+.btn.disabled,
+.btn[disabled] {
+    opacity: .6;
+    pointer-events: none;
+}
+
+/* small helper for inline hints near inputs */
+.hint {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--secondary);
+    margin-top: 6px;
+}
+
+/* ensure mobile nav overlay and modal accessibility styles remain */
+.overlay { transition: opacity .2s ease; }
+
+/* Footer Styles */
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;margin-bottom:30px}
+.footer-col h3{font-size:1.2rem;margin-bottom:10px;color:var(--dark)}
+.footer-col p{color:var(--secondary);margin-bottom:15px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:8px}
+.footer-col ul li a{text-decoration:none;color:var(--secondary);transition:color .3s}
+.footer-col ul li a:hover{color:var(--primary)}
+.social-links{display:flex;gap:15px;margin-top:15px}
+.social-links a{color:var(--secondary);font-size:1.2rem;transition:color .3s}
+.social-links a:hover{color:var(--primary)}
+.copyright{text-align:center;padding:20px 0;border-top:1px solid #e6edf3;color:var(--secondary);font-size:.9rem}
